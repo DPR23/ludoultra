@@ -16,6 +16,7 @@ import { LoadingScreen } from '../fx';
 import { useMatch } from '../match/store';
 import { useOnline, type OnlineResult } from '../net/online';
 import { OfflineNotice } from './Online';
+import { useDraft } from './useDraft';
 
 const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
 /** Leaving is delayed a moment so that a remount or the start of the match does not give up the seat. */
@@ -26,6 +27,7 @@ async function report(job: Promise<OnlineResult>): Promise<boolean> {
   if (!r.ok) toast(r.message, 'bad');
   return r.ok;
 }
+const sendSettings = (settings: RoomSettings) => report(useOnline.getState().updateSettings(settings));
 
 async function copy(text: string, done: string): Promise<void> {
   try { await navigator.clipboard.writeText(text); toast(done, 'good'); }
@@ -108,14 +110,13 @@ function Lobby({ room, onLeave }: { room: RoomState; onLeave: () => void }) {
   const [adding, setAdding] = useState(false);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
-  const settings = room.settings;
+  const { value: settings, pending, patch } = useDraft(room.settings, sendSettings);
   const seated = room.members.filter((m) => m.seat !== null);
   const free = room.seats.length - seated.length - room.bots.length;
   const unready = seated.filter((m) => !m.isHost && !m.ready);
   const hint = free > 0 ? `${plural(free, 'seat')} still empty. ${host ? 'Invite someone or add a bot.' : 'Waiting for the host to fill them.'}` : unready.length > 0 ? `Waiting for ${unready.map((m) => (m.playerId === me ? 'you' : m.name)).join(', ')} to be ready.` : host ? 'Everyone is ready.' : 'Waiting for the host to start.';
-  const canStart = free === 0 && unready.length === 0 && room.status !== 'playing';
+  const canStart = free === 0 && unready.length === 0 && room.status !== 'playing' && !pending;
   const link = `${location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}/room/${room.code}`;
-  const patch = (p: Partial<RoomSettings>) => void report(api.updateSettings({ ...settings, ...p }));
   const share = async () => {
     if (navigator.share) { try { await navigator.share({ title: 'Ludo Ultra', text: `Join my Ludo room ${room.code}`, url: link }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
     await copy(link, 'Invite link copied');

@@ -37,7 +37,7 @@ COPY --from=build /app/apps/server/dist apps/server/dist
 COPY --from=build /app/apps/web/dist apps/web/dist
 RUN mkdir /data && chown node:node /data
 USER node
-VOLUME /data
+# Mount a volume at /data to keep the embedded database. (No VOLUME line: some hosts refuse it.)
 EXPOSE 4000
 HEALTHCHECK --interval=15s --timeout=4s --start-period=20s \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
