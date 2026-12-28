@@ -1,0 +1,52 @@
+/* "Peacock & Marigold": a lacquered festival board game under warm light. */
+:root {
+  --peacock-950: #03222B;
+  --peacock-900: #063642;
+  --peacock-800: #0A4A58;
+  --peacock-700: #0F6172;
+  --peacock-600: #177C8E;
+
+  --marigold-300: #FFDB7A;
+  --marigold-400: #FFC53D;
+  --marigold-500: #FFAE0D;
+  --marigold-600: #E88C00;
+  --marigold-700: #B86700;
+
+  --cream-50: #FFFBF2;
+  --cream-100: #FFF4DF;
+  --cream-200: #F6E4C3;
+  --cream-300: #E6CC9C;
+
+  --seat-red: #E5322D;      --seat-red-light: #FF7A66;    --seat-red-dark: #A3161B;
+  --seat-green: #1FA548;    --seat-green-light: #6FDC7E;  --seat-green-dark: #0C6B32;
+  --seat-yellow: #FFC21A;   --seat-yellow-light: #FFE27A; --seat-yellow-dark: #C98800;
+  --seat-blue: #2468E8;     --seat-blue-light: #7FB0FF;   --seat-blue-dark: #123F9E;
+
+  /* Text on cream surfaces. */
+  --ink: #12303A;
+  --ink-soft: #5A5240;
+
+  --focus: var(--marigold-400);
+
+  /* The room behind everything. Board themes replace these. */
+  --room-glow: #1A8296;
+  --room-mid: #0A4A58;
+  --room-edge: #042832;
+  --room-ink: var(--cream-50);
+  --room-ink-soft: var(--cream-200);
+  --room-ornament: #FFDB7A;
+  --room-ornament-opacity: .055;
+
+  --tray-a: #11687A; --tray-b: #0B4E5D; --tray-edge: #04303B;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+/* Anything seat-coloured reads these three, so one attribute recolours a whole component. */
+[data-seat-color='red']    { --seat: var(--seat-red);    --seat-light: var(--seat-red-light);    --seat-dark: var(--seat-red-dark);    --seat-ink: #fff; }
+[data-seat-color='green']  { --seat: var(--seat-green);  --seat-light: var(--seat-green-light);  --seat-dark: var(--seat-green-dark);  --seat-ink: #fff; }
+[data-seat-color='yellow'] { --seat: var(--seat-yellow); --seat-light: var(--seat-yellow-light); --seat-dark: var(--seat-yellow-dark); --seat-ink: #4A2F00; }
+[data-seat-color='blue']   { --seat: var(--seat-blue);   --seat-light: var(--seat-blue-light);   --seat-dark: var(--seat-blue-dark);   --seat-ink: #fff; }
