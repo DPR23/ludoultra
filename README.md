@@ -29,6 +29,17 @@ Or with PostgreSQL 16 in containers:
 POSTGRES_PASSWORD=change-me docker compose up --build
 ```
 
+## Put it online
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/DPR23/ludoultra)
+
+The button creates the game server and its PostgreSQL database on Render's free plan, as described in `render.yaml`. Two things
+to know about that plan: the server sleeps after 15 minutes without visitors, so the next one waits about a minute, and **the
+free database is deleted after 30 days**. For lasting profiles, switch to a paid plan or set `DATABASE_URL` to another PostgreSQL.
+
+Any host that runs a Docker image as **one** long-lived process works too: set `DATABASE_URL`, `PORT` and, behind a proxy,
+`TRUST_PROXY`. Do not run several copies at once; rooms and matchmaking live in memory.
+
 ## What is in it
 
 | Area | Details |

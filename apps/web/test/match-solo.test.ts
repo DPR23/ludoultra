@@ -259,7 +259,8 @@ describe('after the human is done', () => {
         if (!silent) controller.presented(step.seq);
         if (me.status === 'finished') silent = true;
       });
-      await playUntil(controller, () => silent);
+      // Coming last also ends the match, without the human ever finishing.
+      await playUntil(controller, () => silent || controller.getSnapshot().state.phase === 'over');
       if (controller.getSnapshot().state.phase === 'over') continue;
       const { actionCount } = controller.getSnapshot().state;
       await vi.advanceTimersByTimeAsync(20 * FAST_FORWARD_MS);
