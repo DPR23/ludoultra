@@ -1,5 +1,7 @@
 # Ludo Ultra
 
+**[Play Ludo Ultra now](https://ludo-ultra-lwwx.onrender.com)** (if nobody has played for a while, the first load takes about a minute)
+
 A complete Ludo game for the browser: play the computer, pass one device around, or play online with friends and strangers.
 React and SVG on the front, an authoritative Node server behind it, and one shared rules engine for every mode.
 
