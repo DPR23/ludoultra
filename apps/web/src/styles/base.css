@@ -1,0 +1,80 @@
+@layer base {
+  html {
+    background: var(--peacock-950);
+    color: var(--cream-50);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  body { margin: 0; min-height: 100dvh; }
+  #root { min-height: 100dvh; isolation: isolate; }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height: 1.1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  svg { flex: none; }
+  img, svg { user-select: none; -webkit-user-drag: none; }
+
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  ::selection { background: var(--marigold-500); color: #3A1D00; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .25) transparent; }
+}
+
+@layer components {
+  .display { font-family: var(--font-display); font-weight: 800; line-height: 1.05; }
+  .numerals { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+
+  /* A full page: safe areas, centred measure, room to breathe above the home indicator. */
+  .page {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: calc(var(--safe-t) + 12px) max(16px, var(--safe-r)) calc(var(--safe-b) + 32px) max(16px, var(--safe-l));
+  }
+  @media (min-width: 768px) { .page { padding-inline: 32px; padding-top: calc(var(--safe-t) + 20px); } }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Surfaces. Depth is light on the top lip and thickness under the bottom one - never an outline. */
+  .tray {
+    border-radius: 26px;
+    color: var(--cream-50);
+    background: linear-gradient(180deg, var(--tray-a) 0%, var(--tray-b) 100%);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .16), inset 0 -2px 6px rgb(0 0 0 / .12), 0 6px 0 var(--tray-edge), 0 18px 30px -10px rgb(0 0 0 / .5);
+  }
+  .plate {
+    --focus: var(--peacock-700);
+    border-radius: 26px;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--cream-50) 0%, var(--cream-100) 100%);
+    box-shadow: inset 0 2px 0 #fff, 0 6px 0 #CFB079, 0 18px 30px -10px rgb(0 0 0 / .5);
+  }
+  .well {
+    border-radius: 18px;
+    background: rgb(2 28 36 / .42);
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / .35), inset 0 -1px 0 rgb(255 255 255 / .08);
+  }
+  .plate .well {
+    background: rgb(150 112 40 / .13);
+    box-shadow: inset 0 2px 3px rgb(110 78 20 / .2), inset 0 -1px 0 rgb(255 255 255 / .8);
+  }
+  .rule { height: 2px; border: 0; background: rgb(3 34 43 / .35); box-shadow: 0 1px 0 rgb(255 255 255 / .08); }
+  .plate .rule { background: rgb(160 124 60 / .2); box-shadow: 0 1px 0 #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html:not([data-motion='full']) *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
+}

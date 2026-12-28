@@ -1,0 +1,205 @@
+/* Motion styles for everything in src/fx. Class names carry the fx- prefix; colours come from the seat and brand variables. */
+
+/* ---------- Token layer ---------- */
+.fx-tokens { position: absolute; inset: 0; container-type: size; pointer-events: none; }
+
+.fx-token {
+  position: absolute; left: 0; top: 0; width: 6.6667%; height: 6.6667%;
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; appearance: none;
+  pointer-events: none; outline: none; cursor: default; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.fx-token[data-movable='true'] { cursor: pointer; }
+.fx-token[data-movable='true'] .fx-hit { pointer-events: auto; }
+.fx-hit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* The foot of the piece sits at (50%, 77%) of the cell. */
+.fx-slot, .fx-lift, .fx-bob, .fx-ring, .fx-shadow { position: absolute; display: block; pointer-events: none; }
+.fx-slot { inset: 0; transform-origin: 50% 77%; transition: transform 180ms cubic-bezier(.3, .7, .3, 1.2); }
+.fx-lift { left: -3%; top: -39%; width: 106%; height: 132.5%; transform-origin: 50% 87.5%; }
+.fx-bob { inset: 0; transform-origin: 50% 87.5%; }
+.fx-shadow {
+  left: 14%; top: 60%; width: 72%; height: 32%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(30 14 4 / .5), rgb(30 14 4 / .32) 55%, transparent);
+}
+
+.fx-token[data-movable='true'] .fx-bob { animation: fx-bob 900ms cubic-bezier(.45, 0, .55, 1) infinite; }
+.fx-token[data-movable='true']:hover .fx-bob, .fx-token[data-movable='true']:focus-visible .fx-bob { animation-duration: 520ms; }
+.fx-token[data-movable='true']:active .fx-bob { animation: none; transform: scale(1.12, .86); }
+.fx-token[data-chosen] .fx-bob { transform: scale(1.12, .86); transition: transform 90ms ease-out; }
+@keyframes fx-bob {
+  0%, 100% { transform: translateY(0) scale(1.05, .95); }
+  50% { transform: translateY(-13%) scale(.98, 1.03); }
+}
+
+/* Two rings: a solid one that breathes, a dashed one that turns. */
+.fx-ring { left: -13%; top: -4%; width: 126%; height: 126%; }
+.fx-ring i { position: absolute; inset: 0; border-radius: 50%; display: block; }
+.fx-ring i:first-child {
+  background: radial-gradient(closest-side, transparent 58%, #fffbf2 60%, #fffbf2 78%, var(--marigold-500, #ffae0d) 80%, var(--marigold-600, #e88c00) 97%, transparent 100%);
+  animation: fx-ring-breathe 900ms ease-in-out infinite;
+}
+.fx-ring i:last-child {
+  background: conic-gradient(var(--seat) 0 12.5%, transparent 0 25%, var(--seat) 0 37.5%, transparent 0 50%, var(--seat) 0 62.5%, transparent 0 75%, var(--seat) 0 87.5%, transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 61%, #000 62%, #000 77%, transparent 78%);
+  mask: radial-gradient(closest-side, transparent 61%, #000 62%, #000 77%, transparent 78%);
+  animation: fx-turn 2.4s linear infinite;
+}
+.fx-token:focus-visible .fx-ring i:first-child {
+  background: radial-gradient(closest-side, transparent 55%, #fffbf2 57%, #fffbf2 74%, #03222b 76%, #03222b 100%);
+}
+@keyframes fx-ring-breathe { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.1); } }
+@keyframes fx-turn { to { transform: rotate(1turn); } }
+
+/* ---------- Move preview ---------- */
+.fx-preview { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fx-dot { animation: fx-pop 180ms cubic-bezier(.3, 1.6, .5, 1) backwards; transform-box: fill-box; transform-origin: center; }
+.fx-target { animation: fx-target 800ms ease-in-out infinite alternate; }
+.fx-target-dash { animation: fx-turn 3s linear infinite; }
+.fx-cross { animation: fx-turn 6s linear infinite; }
+@keyframes fx-pop { from { transform: scale(0); opacity: 0; } }
+@keyframes fx-target { from { transform: scale(.88); } to { transform: scale(1.06); } }
+
+/* ---------- Bursts: zero-size anchor, sizes in cells via cqw ---------- */
+.fx-burst { position: absolute; width: 0; height: 0; z-index: 450; --cell: 6.6667cqw; }
+.fx-burst > * { position: absolute; display: block; }
+.fx-burst-puff, .fx-burst-release { z-index: 0; }
+
+.fx-burst b { width: calc(var(--cell) * 2.6); height: calc(var(--cell) * 2.6); left: calc(var(--cell) * -1.3); top: calc(var(--cell) * -1.3); border-radius: 50%; opacity: 0; }
+.fx-burst-capture b { background: radial-gradient(closest-side, #fffbf2 0 30%, var(--c-light) 48%, transparent 72%); animation: fx-flash 260ms ease-out; }
+.fx-burst-home b { background: radial-gradient(closest-side, #fff4df, rgb(255 197 61 / .75) 45%, transparent 75%); animation: fx-flash 620ms ease-out; }
+.fx-burst-puff b { border: calc(var(--cell) * .09) solid #fffbf2; box-sizing: border-box; animation: fx-wave 380ms ease-out; }
+.fx-burst-release b { background: radial-gradient(closest-side, var(--c-light), transparent 72%); animation: fx-flash 420ms ease-out; }
+
+.fx-burst u { width: calc(var(--cell) * 3); height: calc(var(--cell) * 3); left: calc(var(--cell) * -1.5); top: calc(var(--cell) * -1.5); border-radius: 50%; box-sizing: border-box; opacity: 0; }
+.fx-burst-capture u { border: calc(var(--cell) * .2) solid var(--c); animation: fx-wave 460ms cubic-bezier(.1, .7, .3, 1) 30ms; }
+.fx-burst-home u { border: calc(var(--cell) * .12) solid var(--marigold-400, #ffc53d); animation: fx-wave 700ms cubic-bezier(.1, .7, .3, 1) 60ms; }
+.fx-burst-release u { border: calc(var(--cell) * .12) solid var(--c); animation: fx-wave 420ms ease-out; }
+
+.fx-burst i {
+  --d: calc(var(--cell) * var(--r) * 1.9); --w: calc(var(--cell) * .3 * var(--s));
+  width: var(--w); height: var(--w); left: calc(var(--w) / -2); top: calc(var(--w) / -2); opacity: 0;
+  animation: fx-fly 560ms cubic-bezier(.12, .75, .3, 1);
+}
+.fx-burst-capture i { background: var(--c); border-radius: 24%; }
+.fx-burst-capture i[data-i='1'] { background: var(--c-light); border-radius: 50%; }
+.fx-burst-capture i[data-i='2'] { background: #fffbf2; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.fx-burst-home i {
+  --d: calc(var(--cell) * var(--r) * 2.2); --w: calc(var(--cell) * .42 * var(--s)); background: #fffbf2;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation-duration: 820ms;
+}
+.fx-burst-home i[data-i='1'] { background: var(--marigold-300, #ffdb7a); }
+.fx-burst-home i[data-i='2'] { background: var(--c-light); }
+.fx-burst-puff i { --d: calc(var(--cell) * var(--r) * .85); background: #fffbf2; border-radius: 50%; animation-duration: 380ms; }
+.fx-burst-release i { --d: calc(var(--cell) * var(--r) * 1.2); background: var(--c-light); border-radius: 50%; animation-duration: 420ms; }
+
+@keyframes fx-flash { 0% { transform: scale(.3); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes fx-wave { 0% { transform: scale(.25); opacity: .95; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes fx-fly {
+  0% { transform: rotate(var(--a)) translateY(0) rotate(0) scale(.6); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(220deg) scale(.2); opacity: 0; }
+}
+.fx-tokens[data-reduced] .fx-bob, .fx-tokens[data-reduced] .fx-ring i, .fx-tokens[data-reduced] .fx-target, .fx-tokens[data-reduced] .fx-target-dash, .fx-tokens[data-reduced] .fx-cross { animation: none !important; }
+.fx-tokens[data-reduced] .fx-slot { transition: none; }
+.fx-tokens[data-reduced] .fx-burst b, .fx-tokens[data-reduced] .fx-burst u { animation-name: fx-dim; }
+@keyframes fx-dim { from { opacity: .8; } to { opacity: 0; } }
+
+/* ---------- Dice ---------- */
+.fx-dice-face { display: inline-block; box-sizing: border-box; flex: none; }
+.fx-dice { position: relative; display: inline-block; flex: none; padding: 0; border: 0; background: none; appearance: none; }
+.fx-dice-button { cursor: pointer; border-radius: 26%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.fx-dice-button:disabled { cursor: default; }
+.fx-dice-button:focus-visible { outline: 3px solid var(--marigold-400, #ffc53d); outline-offset: 5px; }
+.fx-dice-press { position: absolute; inset: 0; display: block; transition: transform 160ms cubic-bezier(.3, 1.8, .5, 1); }
+.fx-dice-button:enabled:hover .fx-dice-press { transform: translateY(-3%) scale(1.03); }
+.fx-dice-button:enabled:active .fx-dice-press { transform: translateY(3%) scale(1.02, .9); transition-duration: 60ms; }
+
+.fx-dice-halo { position: absolute; inset: -24%; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgb(255 197 61 / .75), rgb(255 174 13 / .32) 55%, transparent); }
+.fx-dice-button[data-hint] .fx-dice-halo { animation: fx-halo 1500ms ease-in-out infinite; }
+.fx-dice-button[data-hint]:not(:active) .fx-dice-press { animation: fx-invite 1500ms cubic-bezier(.4, 0, .4, 1) infinite; }
+@keyframes fx-halo { 0%, 100% { transform: scale(.82); opacity: .35; } 45% { transform: scale(1.08); opacity: 1; } }
+@keyframes fx-invite {
+  0%, 52%, 100% { transform: none; }
+  8% { transform: scale(1.05, .92); }
+  22% { transform: translateY(-13%) rotate(-7deg) scale(.98, 1.04); }
+  32% { transform: translateY(-9%) rotate(6deg); }
+  44% { transform: scale(1.05, .94); }
+}
+
+.fx-die, .fx-die-fly, .fx-die-shadow { position: absolute; inset: 0; display: block; pointer-events: none; }
+.fx-die-fly { transform-origin: 50% 88%; }
+.fx-die-body { position: absolute; inset: 0; overflow: visible; }
+.fx-die-spin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+/* Only while it moves: a layer promoted for good keeps the resolution it was first painted at and looks soft at rest. */
+.fx-die[data-moving] .fx-die-spin { will-change: transform; }
+.fx-die-side { position: absolute; left: 0; top: 0; display: block; overflow: hidden; backface-visibility: hidden; }
+.fx-die-light { position: absolute; inset: 0; display: block; opacity: 0; }
+.fx-die-gloss { background: radial-gradient(70% 36% at 30% 0%, rgb(255 255 255 / .95), rgb(255 255 255 / .4) 45%, transparent 100%); }
+.fx-die-shadow { inset: 58% 2% -6% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 8 2 / .55), rgb(20 8 2 / .3) 55%, transparent); }
+.fx-die[data-reduced-roll] .fx-die-fly { animation: fx-wait 600ms ease-in-out infinite alternate; }
+@keyframes fx-wait { from { opacity: 1; } to { opacity: .45; } }
+
+/* ---------- Fortress wall ---------- */
+.fx-wall { position: absolute; overflow: visible; animation: fx-raise 320ms cubic-bezier(.2, 1.5, .4, 1) backwards; }
+@keyframes fx-raise { from { transform: scale(1.5) rotate(-24deg); opacity: 0; } }
+.fx-tokens[data-reduced] .fx-wall { animation: none; }
+
+/* ---------- Confetti, screens, loading ---------- */
+.fx-confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+.fx-screen { min-height: 100%; }
+.fx-loading {
+  display: grid; place-content: center; justify-items: center; gap: 30px; min-height: 100dvh; box-sizing: border-box; padding: 96px 24px 24px;
+  color: var(--room-ink, #fffbf2); animation: fx-appear 260ms ease-out 140ms backwards;
+}
+.fx-loading p { margin: 0; font: 700 19px/1.2 var(--font-display, 'Baloo 2 Variable', sans-serif); text-align: center; }
+@keyframes fx-appear { from { opacity: 0; } }
+
+/* ---------- Reward reveal: inherits its text colour, so it works on cream panels and on the dark room ---------- */
+.fx-reward { display: grid; gap: 14px; width: 100%; font-family: var(--font-body, 'Figtree Variable', sans-serif); }
+.fx-reward ul { list-style: none; margin: 0; padding: 0; }
+.fx-reward b { font-family: var(--font-display, 'Baloo 2 Variable', sans-serif); font-weight: 800; }
+.fx-reward-totals { display: flex; justify-content: center; gap: 30px; }
+.fx-reward-total { display: inline-flex; align-items: center; gap: 7px; }
+.fx-reward-total b { font-size: 32px; line-height: 1; padding-top: 4px; white-space: nowrap; }
+.fx-reward-total small { font-size: 14px; opacity: .8; align-self: center; }
+.fx-reward-total svg { transition: transform 240ms cubic-bezier(.3, 1.8, .5, 1); transform: scale(.82); }
+.fx-reward-total[data-on] svg { transform: none; }
+
+.fx-reward-lines li { display: grid; grid-template-columns: 1fr 88px 70px; gap: 8px; align-items: baseline; padding: 6px 2px; font-size: 15px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); opacity: 0; transform: translateY(10px); transition: opacity 200ms ease-out, transform 260ms cubic-bezier(.2, 1.4, .4, 1); }
+.fx-reward-lines li:first-child { border-top: 0; }
+.fx-reward-lines li[data-on] { opacity: 1; transform: none; }
+.fx-reward-lines i { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+.fx-reward-level { display: flex; align-items: center; gap: 12px; }
+.fx-reward-badge { position: relative; flex: none; display: block; }
+.fx-reward-badge[data-up] { animation: fx-level 620ms cubic-bezier(.2, 1.5, .4, 1); }
+.fx-reward-badge[data-up]::before { content: ''; position: absolute; inset: -46%; border-radius: 50%; z-index: -1; background: radial-gradient(closest-side, #fff4df, rgb(255 197 61 / .7) 45%, transparent); animation: fx-flash 900ms ease-out both; }
+@keyframes fx-level { 0% { transform: scale(.2) rotate(-60deg); } 55% { transform: scale(1.3) rotate(8deg); } 100% { transform: none; } }
+.fx-reward-track { flex: 1; min-width: 0; }
+.fx-reward-track p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 4px; font-size: 14px; }
+.fx-reward-track p b { font-size: 17px; white-space: nowrap; }
+.fx-reward-bar { height: 16px; border-radius: 9px; overflow: hidden; background: rgb(3 34 43 / .24); box-shadow: inset 0 2px 3px rgb(3 34 43 / .3); }
+.fx-reward-bar i { display: block; height: 100%; border-radius: 9px; transform: translateX(calc((var(--from) - 1) * 100%)); background: linear-gradient(#ffe27a, var(--marigold-500, #ffae0d) 55%, var(--marigold-600, #e88c00)); box-shadow: inset 0 2px 0 rgb(255 255 255 / .55); }
+.fx-reward-bar i[data-on] { transform: translateX(calc((var(--to) - 1) * 100%)); animation: fx-fill 780ms cubic-bezier(.3, .1, .2, 1); }
+@keyframes fx-fill { from { transform: translateX(calc((var(--from) - 1) * 100%)); } }
+
+.fx-reward-awards { display: grid; gap: 8px; }
+.fx-reward-awards li { display: flex; align-items: center; gap: 12px; opacity: 0; }
+.fx-reward-awards li[data-on] { opacity: 1; animation: fx-award 460ms cubic-bezier(.2, 1.3, .4, 1); }
+.fx-reward-awards li[data-on] .fx-reward-medal { animation: fx-stamp 460ms cubic-bezier(.2, 1.6, .4, 1); }
+.fx-reward-awards b { display: block; font-size: 18px; line-height: 1.15; }
+.fx-reward-awards small { font-size: 14px; }
+@keyframes fx-award { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes fx-stamp { from { transform: scale(2.1) rotate(-24deg); } }
+.fx-reward[data-reduced] * { animation: none !important; transition: none !important; }
+
+:root[data-motion='reduced'] .fx-dice-button[data-hint] .fx-dice-press { animation: none; }
+:root[data-motion='reduced'] .fx-dice-button[data-hint] .fx-dice-halo { animation: none; opacity: .8; }
+
+/* Number key that picks this token; only while the player is using the keyboard. */
+.fx-key { display: none; }
+:root[data-input='keys'] .fx-key {
+  position: absolute; left: 50%; top: -34%; display: grid; place-items: center; width: 22px; height: 22px; margin-left: -11px; border-radius: 7px;
+  background: linear-gradient(180deg, #FFFBF2, #F6E4C3); color: #03222B; box-shadow: 0 2px 0 #B99A5E, 0 3px 6px rgb(0 0 0 / .4);
+  font: 800 14px/1 'Baloo 2 Variable', system-ui, sans-serif; pointer-events: none;
+}

@@ -1,0 +1,97 @@
+/* Emotes: each part acts on its own; loops are short and uneven enough to feel drawn. */
+.em { overflow: visible; display: block; }
+.em * { transform-box: fill-box; transform-origin: center; }
+.em .em-head { transform-origin: 50% 100%; }
+.em .em-late { animation-delay: -.45s !important; }
+
+.em-laugh .em-head { animation: em-shakes .42s ease-in-out infinite; }
+.em-laugh .em-jaw { transform-origin: 50% 0; animation: em-jaw .21s ease-in-out infinite alternate; }
+.em-laugh .em-joy { animation: em-joy .9s ease-in infinite; }
+@keyframes em-shakes { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-2.5px) rotate(5deg); } }
+@keyframes em-jaw { from { transform: scaleY(.82); } to { transform: scaleY(1.08); } }
+@keyframes em-joy { 0% { translate: 0 20px; scale: .2; opacity: 0; } 25% { translate: 0 19px; scale: 1; opacity: 1; } 100% { translate: 0 44px; scale: .8; opacity: 0; } }
+
+.em-cool .em-head { animation: em-nod 1.8s ease-in-out infinite; }
+.em-cool .em-shades { animation: em-shades 2.8s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.em-cool .em-glint { animation: em-glint 1.8s ease-in-out .5s infinite backwards; }
+@keyframes em-nod { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg) translateY(1px); } }
+@keyframes em-shades { 0% { transform: translateY(-26px) rotate(-14deg); opacity: 0; } 16%, 100% { transform: none; opacity: 1; } }
+@keyframes em-glint { 0%, 55%, 100% { transform: scale(0) rotate(0); } 25% { transform: scale(1.25) rotate(70deg); } }
+
+.em-cry .em-head { animation: em-sob .5s ease-in-out infinite; }
+.em-cry .em-flow { animation: em-flow .35s linear infinite; }
+.em-cry .em-lip { animation: em-lip .25s ease-in-out infinite alternate; }
+@keyframes em-sob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.8px) scale(1.015, .985); } }
+@keyframes em-flow { to { stroke-dashoffset: -10; } }
+@keyframes em-lip { from { transform: scaleX(.86); } to { transform: scaleX(1.1) translateY(-1px); } }
+
+.em-angry .em-head { animation: em-rattle .13s linear infinite; }
+.em-angry .em-rage { animation: em-rage .8s ease-in-out infinite alternate; }
+.em-angry .em-steam { animation: em-steam .8s ease-out infinite; }
+.em-angry .em-steam-r { animation-name: em-steam-r; animation-delay: -.4s; }
+.em-angry .em-brows { animation: em-brows .8s ease-in-out infinite alternate; }
+@keyframes em-rattle { 0%, 100% { transform: translateX(-1px); } 50% { transform: translateX(1px) rotate(1deg); } }
+@keyframes em-rage { from { opacity: .15; } to { opacity: .85; } }
+@keyframes em-brows { to { transform: translateY(2px); } }
+@keyframes em-steam { 0% { transform: translate(9px, 6px) scale(.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-6px, -9px) scale(1.15); opacity: 0; } }
+@keyframes em-steam-r { 0% { transform: translate(-9px, 6px) scale(.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(6px, -9px) scale(1.15); opacity: 0; } }
+
+.em-love .em-head { animation: em-nod 1.3s ease-in-out infinite; }
+.em-love .em-heart { animation: em-beat .65s ease-in-out infinite; }
+.em-love .em-float { animation: em-float 1.4s ease-out infinite; }
+@keyframes em-beat { 0%, 100% { transform: scale(.9); } 35% { transform: scale(1.22); } 55% { transform: scale(1); } }
+@keyframes em-float { 0% { transform: translateY(16px) scale(.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-22px) scale(1.1); opacity: 0; } }
+
+.em-shock .em-head { animation: em-jump 1.4s cubic-bezier(.2, .8, .3, 1) infinite; }
+.em-shock .em-gasp { animation: em-gasp 1.4s ease-in-out infinite; }
+.em-shock .em-eyes { animation: em-stare 1.4s ease-in-out infinite; }
+.em-shock .em-lines { animation: em-lines 1.4s ease-out infinite; }
+@keyframes em-jump { 0%, 55%, 100% { transform: none; } 10% { transform: translateY(-8px) scale(.94, 1.08); } 24% { transform: scale(1.05, .95); } 32% { transform: none; } }
+@keyframes em-gasp { 0%, 100% { transform: scale(.8); } 12% { transform: scale(1.3, 1.4); } 45% { transform: scale(1); } }
+@keyframes em-stare { 0%, 60%, 100% { transform: scale(1); } 12% { transform: scale(1.14); } }
+@keyframes em-lines { 0% { transform: scale(.4); opacity: 0; } 12% { transform: scale(1); opacity: 1; } 45%, 100% { transform: scale(1.25); opacity: 0; } }
+
+.em-clap .em-head { animation: em-nod .8s ease-in-out infinite; }
+.em-clap .em-hand { animation: em-clap .4s cubic-bezier(.5, 0, .5, 1) infinite; }
+.em-clap .em-hand-r { animation-name: em-clap-r; }
+.em-clap .em-smack { animation: em-smack .4s ease-out infinite; }
+@keyframes em-clap { 0%, 100% { transform: translateX(-7px) rotate(-16deg); } 50% { transform: translateX(2.5px) rotate(4deg); } }
+@keyframes em-clap-r { 0%, 100% { transform: translateX(7px) rotate(16deg); } 50% { transform: translateX(-2.5px) rotate(-4deg); } }
+@keyframes em-smack { 0%, 45% { transform: scale(.4); opacity: 0; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.2) translateY(-3px); opacity: 0; } }
+
+.em-sleepy .em-head { animation: em-doze 2.6s ease-in-out infinite; }
+.em-sleepy .em-bubble { transform-origin: 0 100%; animation: em-snot 2.6s ease-in-out infinite; }
+.em-sleepy .em-snore { animation: em-gasp 2.6s ease-in-out infinite; }
+.em-sleepy .em-z { animation: em-z 2.6s ease-in-out infinite; }
+.em-sleepy .em-z.em-late { animation-delay: -1.2s !important; }
+@keyframes em-doze { 0%, 100% { transform: rotate(-3deg) translateY(1px); } 50% { transform: rotate(6deg) translateY(2.5px); } }
+@keyframes em-snot { 0%, 100% { transform: scale(.25); } 50% { transform: scale(1.1); } }
+@keyframes em-z { 0% { transform: translate(-7px, 9px) scale(.3); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate(5px, -7px) scale(1.1); opacity: 0; } }
+
+.em[data-still] * { animation: none !important; }
+
+/* ---------- Bubble: a zero-size anchor at the middle of the avatar ---------- */
+.fx-bubble { position: absolute; left: 0; top: 0; width: max-content; pointer-events: none; z-index: 40; --gap: 34px; }
+.fx-bubble[data-side='top'] { transform: translate(-50%, calc(-100% - var(--gap))); }
+.fx-bubble[data-side='bottom'] { transform: translate(-50%, var(--gap)); }
+.fx-bubble-nudge { display: block; position: relative; }
+.fx-bubble-body {
+  position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 5px 7px; border-radius: 24px;
+  color: var(--ink, #12303a); background: linear-gradient(#fffdf6, var(--cream-100, #fff4df)); box-shadow: 0 3px 0 var(--cream-300, #e6cc9c), 0 9px 18px rgb(2 20 26 / .38);
+  animation: fx-speak 2500ms linear both;
+}
+.fx-bubble-body[data-kind='chat'] { padding: 9px 16px 8px; border-radius: 18px; font: 700 17px/1.15 var(--font-display, 'Baloo 2 Variable', sans-serif); white-space: nowrap; }
+.fx-bubble-tail { position: absolute; left: 50%; width: 18px; height: 11px; margin-left: -9px; }
+[data-side='top'] .fx-bubble-tail { top: calc(100% - 1px); }
+[data-side='bottom'] .fx-bubble-tail { bottom: calc(100% - 1px); transform: scaleY(-1); }
+[data-side='top'] .fx-bubble-body { transform-origin: 50% 118%; }
+[data-side='bottom'] .fx-bubble-body { transform-origin: 50% -18%; }
+@keyframes fx-speak {
+  0% { transform: scale(0) rotate(-12deg); opacity: 0; animation-timing-function: cubic-bezier(.2, .9, .4, 1); }
+  7% { transform: scale(1.13) rotate(3deg); opacity: 1; animation-timing-function: ease-in-out; }
+  11% { transform: scale(.96) rotate(-1deg); }
+  15%, 91% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  100% { transform: scale(.35) translateY(8px); opacity: 0; }
+}
+.fx-bubble-body[data-reduced] { animation: fx-speak-still 2500ms linear both; }
+@keyframes fx-speak-still { 0%, 100% { opacity: 0; } 6%, 92% { opacity: 1; } }

@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';
+@import './controls.css';
+@import './scenes.css';
+@import './game.css';
+
+@theme inline {
+  --color-peacock-950: var(--peacock-950);
+  --color-peacock-900: var(--peacock-900);
+  --color-peacock-800: var(--peacock-800);
+  --color-peacock-700: var(--peacock-700);
+  --color-peacock-600: var(--peacock-600);
+  --color-marigold-300: var(--marigold-300);
+  --color-marigold-400: var(--marigold-400);
+  --color-marigold-500: var(--marigold-500);
+  --color-marigold-600: var(--marigold-600);
+  --color-marigold-700: var(--marigold-700);
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-cream-300: var(--cream-300);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-seat-red: var(--seat-red);
+  --color-seat-green: var(--seat-green);
+  --color-seat-yellow: var(--seat-yellow);
+  --color-seat-blue: var(--seat-blue);
+  --font-display: 'Baloo 2 Variable', 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', Figtree, ui-sans-serif, system-ui, sans-serif;
+}
